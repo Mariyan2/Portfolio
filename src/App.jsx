@@ -1,30 +1,15 @@
-import { Canvas } from "@react-three/fiber";
-import { Link } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
+import FrontPage from "./pages/FrontPage";
+import ImageTaggingPage from "./pages/ImageTaggingPage"
+import DiscussProjectPage from "./pages/DiscussProjectPage"
 
-function Box() {
-  return (
-    <mesh rotation={[0.4, 0.2, 0]}>
-      <boxGeometry />
-      <meshStandardMaterial color="orange" />
-    </mesh>
-  );
-}
 
 export default function App() {
   return (
-    <div style={{ width: "100vw", height: "100vh", position: "relative" }}>
-
-      {/* UI / Links */}
-      <div style={{ position: "absolute", top: 20, left: 20, zIndex: 10 }}>
-        <Link to="/projects">Projects</Link>
-      </div>
-
-      {/* Three.js canvas */}
-      <Canvas>
-        <ambientLight />
-        <Box />
-      </Canvas>
-
-    </div>
+    <Routes>
+      <Route path="/" element={<FrontPage />} />
+      <Route path="/DiscussProject" element={< DiscussProjectPage/>} />
+      <Route path="/ImageProject" element={< ImageTaggingPage/>} />
+    </Routes>
   );
 }
